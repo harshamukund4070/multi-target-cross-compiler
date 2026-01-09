@@ -1,0 +1,21 @@
+name: Multi-Target Cross Compiler CI
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Run Compiler
+        run: python compiler/main.py
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: compiler-outputs
+          path: |
+            outputs/linux/linux.asm
+            outputs/arm/arm.asm
+            outputs/windows/windows.asm
